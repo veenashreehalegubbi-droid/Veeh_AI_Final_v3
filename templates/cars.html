@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">NEW CAR RADAR</span><h1>New vehicles</h1><p>Catalogue entries and demo launch alerts. Verify specifications with the manufacturer before purchase.</p></div><form method="post" action="{% url 'demo_launch' %}">{% csrf_token %}<button>＋ Demo: launch new car</button></form></div>
+<div class="car-grid">{% for v in vehicles %}<article class="car-card"><div class="car-art">{{v.brand|slice:":1"}}</div><span class="tag">{{v.fuel}}</span><h3>{{v.name}}</h3><p>{{v.brand}} · {{v.launch_date}}</p><strong>₹ {{v.price_from|floatformat:0}}</strong><small>{{v.description}}</small></article>{% endfor %}</div>
+<div class="notice"><b>Launch notifications</b><a href="{% url 'notifications' %}">See alerts →</a></div>
+{% endblock %}

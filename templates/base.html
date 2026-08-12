@@ -1,0 +1,108 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Veeh AI</title>
+
+<link rel="icon" type="image/svg+xml" href="{% static 'img/veeh_ai_logo.svg' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+
+<body data-authenticated="{{ user.is_authenticated|yesno:'1,0' }}">
+
+<header class="top">
+
+    <a class="brand" href="{% url 'dashboard' %}">
+        <span class="logo">V</span>veeh<span class="ai">.ai</span>
+    </a>
+
+    <nav>
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}">Home</a>
+
+            <a href="{% url 'cars' %}">New Cars</a>
+
+            <a href="{% url 'predict' %}">Old Car AI</a>
+
+            <a href="{% url 'vehicle_scan' %}">Scan</a>
+
+            <a href="{% url 'compare' %}">Compare</a>
+
+            <a href="{% url 'traffic' %}">Traffic</a>
+
+            <a href="{% url 'profile' %}">Profile</a>
+
+            <!-- POST logout to avoid Django 405 error -->
+            <form method="post"
+                  action="{% url 'logout' %}"
+                  class="logout-form">
+
+                {% csrf_token %}
+
+                <button type="submit" class="ghost logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        {% endif %}
+    </nav>
+
+</header>
+
+<main class="container">
+
+    {% for m in messages %}
+        <div class="toast">{{ m }}</div>
+    {% endfor %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- New Vehicle Launch Popup -->
+
+<div id="launchModal"
+     class="modal-backdrop"
+     aria-hidden="true">
+
+    <div class="modal">
+
+        <button
+            class="modal-close"
+            onclick="Veeh.closeModal('launchModal')">
+            ×
+        </button>
+
+        <span class="eyebrow">
+            JUST IN
+        </span>
+
+        <h2 id="launchTitle">
+            New vehicle launched
+        </h2>
+
+        <p id="launchMessage">
+            Check out the latest vehicle on Veeh AI.
+        </p>
+
+        <a href="{% url 'cars' %}"
+           class="button">
+            Check out the car →
+        </a>
+
+    </div>
+
+</div>
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>

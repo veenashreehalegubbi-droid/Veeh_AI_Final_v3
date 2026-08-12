@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<section class="welcome"><div><span class="eyebrow">PERSONAL AI GARAGE</span><h1>Hi, {{user.first_name|default:user.username}}. I'm your personal AI.</h1><p>Know the market price before buying an old car, discover new launches, compare vehicles and keep your vehicle details organised.</p></div><div class="completion"><b>{{profile.completion}}%</b><span>profile complete</span></div></section>
+<div class="grid services">
+<a class="service featured" href="{% url 'predict' %}"><span>01</span><h3>Old Car Price AI</h3><p>Estimate fair market price and see whether an asking price looks good.</p><b>Predict price →</b></a>
+<a class="service" href="{% url 'cars' %}"><span>02</span><h3>New Vehicle Radar</h3><p>Browse launches and get in-app launch alerts.</p><b>Explore new cars →</b></a>
+<a class="service" href="{% url 'vehicle_scan' %}"><span>03</span><h3>Vehicle Scan</h3><p>Upload a number-plate photo or enter a registration number.</p><b>Scan vehicle →</b></a>
+<a class="service" href="{% url 'compare' %}"><span>04</span><h3>Compare Two</h3><p>Put two new vehicles side by side.</p><b>Compare →</b></a>
+<a class="service" href="{% url 'traffic' %}"><span>05</span><h3>Traffic Fines</h3><p>Demo fine centre and subscription experience.</p><b>Open centre →</b></a>
+</div>
+<section class="section-head"><div><span class="eyebrow">NEW ON THE RADAR</span><h2>Latest vehicles</h2></div><a href="{% url 'cars' %}">View all</a></section>
+<div class="car-grid">{% for v in vehicles %}<article class="car-card"><div class="car-art">{{v.brand|slice:":1"}}</div><span class="tag">{{v.fuel}}</span><h3>{{v.name}}</h3><p>{{v.brand}} · Launch {{v.launch_date}}</p><strong>₹ {{v.price_from|floatformat:0}}</strong></article>{% empty %}<p>No vehicles yet.</p>{% endfor %}</div>
+<div class="notice"><div><b>Official vehicle services</b><p>Use official Parivahan services for authoritative registration/DL information.</p></div><a href="https://parivahan.gov.in/" target="_blank">Open Parivahan ↗</a></div>
+{% endblock %}
